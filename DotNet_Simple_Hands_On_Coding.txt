@@ -1,0 +1,424 @@
+LINQ
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        List<int> numbers = new List<int> { 5, 10, 15, 20, 25, 30 };
+
+        var result = numbers.Where(n => n > 15);
+
+        foreach (int number in result)
+        {
+            Console.WriteLine(number);
+        }
+    }
+}
+
+
+LINQ QUERY SYNTAX
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        List<int> numbers = new List<int> { 2, 4, 6, 8, 10 };
+
+        var result = from n in numbers
+                     where n > 5
+                     select n;
+
+        foreach (int number in result)
+        {
+            Console.WriteLine(number);
+        }
+    }
+}
+
+
+LINQ PROJECTION
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        List<int> marks = new List<int> { 70, 80, 90, 60 };
+
+        var result = marks.Select(mark => mark + 5);
+
+        foreach (int mark in result)
+        {
+            Console.WriteLine(mark);
+        }
+    }
+}
+
+
+LINQ AGGREGATION
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        List<int> marks = new List<int> { 70, 80, 90, 60 };
+
+        Console.WriteLine(marks.Sum());
+        Console.WriteLine(marks.Count());
+        Console.WriteLine(marks.Average());
+        Console.WriteLine(marks.Max());
+        Console.WriteLine(marks.Min());
+    }
+}
+
+
+LINQ ORDER BY
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        List<int> numbers = new List<int> { 40, 10, 30, 20 };
+
+        var result = numbers.OrderBy(n => n);
+
+        foreach (int number in result)
+        {
+            Console.WriteLine(number);
+        }
+    }
+}
+
+
+LINQ TO OBJECTS
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Student
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public int Mark { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        List<Student> students = new List<Student>
+        {
+            new Student { Id = 1, Name = "Madhu", Mark = 90 },
+            new Student { Id = 2, Name = "Anu", Mark = 65 },
+            new Student { Id = 3, Name = "Priya", Mark = 85 }
+        };
+
+        var result = students.Where(s => s.Mark > 80);
+
+        foreach (Student student in result)
+        {
+            Console.WriteLine(student.Name);
+        }
+    }
+}
+
+
+ASYNCHRONOUS PROGRAMMING
+
+using System;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task Main()
+    {
+        Console.WriteLine("Started");
+
+        await Task.Delay(2000);
+
+        Console.WriteLine("Completed");
+    }
+}
+
+
+TASK
+
+using System;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task Main()
+    {
+        await SaveData();
+    }
+
+    static async Task SaveData()
+    {
+        await Task.Delay(1000);
+        Console.WriteLine("Data saved");
+    }
+}
+
+
+TASK<T>
+
+using System;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task Main()
+    {
+        int result = await GetNumber();
+        Console.WriteLine(result);
+    }
+
+    static async Task<int> GetNumber()
+    {
+        await Task.Delay(1000);
+        return 100;
+    }
+}
+
+
+ASYNC FILE READING
+
+using System;
+using System.IO;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task Main()
+    {
+        string content = await File.ReadAllTextAsync("sample.txt");
+        Console.WriteLine(content);
+    }
+}
+
+
+EXTENSION METHOD
+
+using System;
+
+public static class NumberExtensions
+{
+    public static bool IsEven(this int number)
+    {
+        return number % 2 == 0;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        int value = 10;
+        Console.WriteLine(value.IsEven());
+    }
+}
+
+
+STRING EXTENSION METHOD
+
+using System;
+
+public static class StringExtensions
+{
+    public static string MakeUpper(this string value)
+    {
+        return value.ToUpper();
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        string name = "madhu";
+        Console.WriteLine(name.MakeUpper());
+    }
+}
+
+
+METHOD CHAINING
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        List<int> numbers = new List<int> { 5, 10, 15, 20, 25, 30 };
+
+        var result = numbers
+            .Where(n => n > 10)
+            .OrderBy(n => n)
+            .Select(n => n * 2);
+
+        foreach (int number in result)
+        {
+            Console.WriteLine(number);
+        }
+    }
+}
+
+
+FILE HANDLING - WRITE FILE
+
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        File.WriteAllText("student.txt", "My name is Madhu");
+    }
+}
+
+
+FILE HANDLING - READ FILE
+
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        string content = File.ReadAllText("student.txt");
+        Console.WriteLine(content);
+    }
+}
+
+
+FILE HANDLING - APPEND FILE
+
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        File.AppendAllText("student.txt", "\nI am learning C#");
+    }
+}
+
+
+JSON SERIALIZATION
+
+using System;
+using System.Text.Json;
+
+class Student
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student student = new Student
+        {
+            Id = 1,
+            Name = "Madhu"
+        };
+
+        string json = JsonSerializer.Serialize(student);
+        Console.WriteLine(json);
+    }
+}
+
+
+JSON DESERIALIZATION
+
+using System;
+using System.Text.Json;
+
+class Student
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        string json = "{\"Id\":1,\"Name\":\"Madhu\"}";
+
+        Student student = JsonSerializer.Deserialize<Student>(json);
+
+        Console.WriteLine(student.Name);
+    }
+}
+
+
+CONFIGURATION - SETTINGS CLASS
+
+class AppSettings
+{
+    public string ApplicationName { get; set; }
+    public int PageSize { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        AppSettings settings = new AppSettings
+        {
+            ApplicationName = "Student Portal",
+            PageSize = 10
+        };
+
+        Console.WriteLine(settings.ApplicationName);
+        Console.WriteLine(settings.PageSize);
+    }
+}
+
+
+NUGET / ASSEMBLY - USING A LIBRARY
+
+using System;
+using System.Text.Json;
+
+class Program
+{
+    static void Main()
+    {
+        var student = new
+        {
+            Id = 1,
+            Name = "Madhu"
+        };
+
+        string json = JsonSerializer.Serialize(student);
+        Console.WriteLine(json);
+    }
+}
