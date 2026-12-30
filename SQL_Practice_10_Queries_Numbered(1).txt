@@ -1,0 +1,75 @@
+1. Create a Department table.
+
+CREATE TABLE Department (
+    DeptID INT PRIMARY KEY,
+    DeptName VARCHAR(50)
+);
+
+
+2. Create a Students table with DeptID as a foreign key.
+
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    DeptID INT,
+    FOREIGN KEY (DeptID) REFERENCES Department(DeptID)
+);
+
+
+3. Insert department details into the Department table.
+
+INSERT INTO Department (DeptID, DeptName)
+VALUES
+(1, 'CSE'),
+(2, 'IT');
+
+
+4. Insert student details into the Students table.
+
+INSERT INTO Students (StudentID, Name, DeptID)
+VALUES
+(101, 'Madhu', 1),
+(102, 'Meena', 1),
+(103, 'Maha', 2),
+(104, 'Divya', 1);
+
+
+5. Display all student records.
+
+SELECT * FROM Students;
+
+
+6. Display students who belong to the CSE department.
+
+SELECT *
+FROM Students
+WHERE DeptID = 1;
+
+
+7. Display student names along with their department names.
+
+SELECT Students.StudentID, Students.Name, Department.DeptName
+FROM Students
+INNER JOIN Department
+ON Students.DeptID = Department.DeptID;
+
+
+8. Display student records in ascending order of their names.
+
+SELECT *
+FROM Students
+ORDER BY Name ASC;
+
+
+9. Update the name of the student whose StudentID is 102.
+
+UPDATE Students
+SET Name = 'Meena R'
+WHERE StudentID = 102;
+
+
+10. Display the total number of students in each department.
+
+SELECT DeptID, COUNT(*) AS TotalStudents
+FROM Students
+GROUP BY DeptID;
