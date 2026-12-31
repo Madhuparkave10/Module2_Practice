@@ -1,0 +1,65 @@
+1.
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.MapGet("/", () => "Welcome to ASP.NET Core");
+
+app.Run();
+
+2.
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.MapGet("/add", (int a, int b) => a + b);
+
+app.Run();
+
+3.
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.Use(async (context, next) =>
+{
+    Console.WriteLine("Request Started");
+    await next();
+});
+
+app.MapGet("/", () => "Home Page");
+
+app.Run();
+
+4.
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddScoped<GreetingService>();
+
+var app = builder.Build();
+
+app.MapGet("/greet", (GreetingService service) => service.GetMessage());
+
+app.Run();
+
+public class GreetingService
+{
+    public string GetMessage()
+    {
+        return "Hello from Service";
+    }
+}
+
+5.
+using Microsoft.Data.SqlClient;
+
+string connectionString = "Server=.;Database=CollegeDB;Trusted_Connection=True;TrustServerCertificate=True";
+
+using SqlConnection con = new SqlConnection(connectionString);
+con.Open();
+
+string query = "SELECT * FROM Student";
+
+using SqlCommand cmd = new SqlCommand(query, con);
+using SqlDataReader reader = cmd.ExecuteReader();
+
+while (reader.Read())
+{
+    Console.WriteLine(reader["Name"]);
+}
